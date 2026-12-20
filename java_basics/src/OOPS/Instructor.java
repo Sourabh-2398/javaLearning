@@ -43,7 +43,7 @@ public class Instructor {
             books[index] = new Book(title);
             return oldBook;
         }
-        return null;  // Return null if index is invalid
+        return null; // Return null if index is invalid
     }
 
     // Update the entire book at a specific index and return the old Book
@@ -53,7 +53,7 @@ public class Instructor {
             books[index] = book;
             return oldBook;
         }
-        return null;  // Return null if index is invalid
+        return null; // Return null if index is invalid
     }
 
     public static void main(String[] args) {
@@ -61,16 +61,23 @@ public class Instructor {
         Book book2 = new Book("Scala for Beginners");
         Book book3 = new Book("Effective Python");
 
-        Instructor instructor = new Instructor(101, "John", "Assistant Professor", "Computer Science", new Book[]{book1, book2, book3});
+        Instructor instructor =
+                new Instructor(
+                        101,
+                        "John",
+                        "Assistant Professor",
+                        "Computer Science",
+                        new Book[] {book1, book2, book3});
         System.out.println(instructor.getMostRecentBookTitle()); // Output: Effective Python
 
-        System.out.println("Old book title: " + instructor.updateBook(1, "Effective C#").title);  // Output: Scala for Beginners
+        System.out.println(
+                "Old book title: "
+                        + instructor.updateBook(1, "Effective C#")
+                                .title); // Output: Scala for Beginners
 
         Book book4 = new Book("Introduction to Data Mining");
-        System.out.println("Old book title: " + instructor.updateBook(1, book4).title);  // Output: Effective C#
+        System.out.println(
+                "Old book title: " + instructor.updateBook(1, book4).title); // Output: Effective C#
         System.out.println(instructor.books[1].title);
     }
-
-  
 }
-
